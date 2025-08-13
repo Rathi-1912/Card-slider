@@ -1,0 +1,88 @@
+
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  margin: 0;
+  background: #0f172a; /* slate-900 */
+  color: #e2e8f0;      /* slate-200 */
+  display: grid;
+  place-items: start center;
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+.title { margin: 0 0 16px; font-weight: 700; letter-spacing: .3px; }
+
+.slider-container {
+  position: relative;
+  width: min(100%, 980px);
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.slider {
+  display: flex;
+  gap: 16px;
+  padding: 8px;
+  transition: transform .5s ease-in-out;
+  will-change: transform;
+}
+
+.card {
+  position: relative;
+  min-width: clamp(240px, 60vw, 300px);
+  aspect-ratio: 3 / 2; /* keeps images same height */
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  background: #111827; /* fallback while image loads */
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+}
+
+.card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.55) 18%, rgba(0,0,0,.0) 60%);
+}
+
+.card-info {
+  position: absolute; left: 12px; right: 12px; bottom: 12px;
+  z-index: 1;
+}
+.card-info h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.card-info p  { margin: 0; opacity: .85; font-size: .9rem; }
+
+.nav-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  border: none; cursor: pointer;
+  width: 44px; height: 44px; border-radius: 999px;
+  font-size: 22px; line-height: 44px; text-align: center;
+  background: rgba(255,255,255,.12);
+  color: #fff; backdrop-filter: blur(6px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  transition: background .2s, transform .2s;
+}
+.nav-btn:hover { background: rgba(255,255,255,.2); }
+.prev { left: 8px; }
+.next { right: 8px; }
+
+.dots {
+  display: flex; justify-content: center; gap: 8px;
+  margin-top: 12px;
+}
+.dots button {
+  width: 8px; height: 8px; border-radius: 999px; border: 0;
+  background: #334155; cursor: pointer;
+}
+.dots button.active { background: #e2e8f0; }
+
+@media (max-width: 520px) {
+  .nav-btn { display: none; } /* swipe-only on tiny screens */
+}

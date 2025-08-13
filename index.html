@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image Card Slider</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <h1 class="title">Image Card Slider</h1>
+
+  <div class="slider-container" aria-label="Image card carousel">
+    <button class="nav-btn prev" aria-label="Previous">&#10094;</button>
+
+    <div class="slider">
+      <!-- Card 1 -->
+      <article class="card">
+        <img src="https://picsum.photos/id/1015/600/400" alt="Mountain valley with river" loading="lazy"/>
+        <div class="card-info">
+          <h3>Mountains</h3>
+          <p>Fresh air & rivers</p>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card">
+        <img src="https://picsum.photos/id/1025/600/400" alt="Close-up of a dog" loading="lazy"/>
+        <div class="card-info">
+          <h3>Buddy</h3>
+          <p>Good boy vibes</p>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card">
+        <img src="https://picsum.photos/id/1035/600/400" alt="Forest with sunlight" loading="lazy"/>
+        <div class="card-info">
+          <h3>Forest</h3>
+          <p>Golden hour glow</p>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card">
+        <img src="https://picsum.photos/id/1043/600/400" alt="City skyline at night" loading="lazy"/>
+        <div class="card-info">
+          <h3>City Lights</h3>
+          <p>Neon nights</p>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="card">
+        <img src="https://picsum.photos/id/1050/600/400" alt="Beach with waves" loading="lazy"/>
+        <div class="card-info">
+          <h3>Beach</h3>
+          <p>Waves & chill</p>
+        </div>
+      </article>
+    </div>
+
+    <button class="nav-btn next" aria-label="Next">&#10095;</button>
+  </div>
+
+  <div class="dots" aria-label="Slider pagination"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
